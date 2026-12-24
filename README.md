@@ -4,13 +4,7 @@
 
 **Turn off the skills, MCP servers and plugins your Claude Code never uses.** It reads your local history, shows what was never called and lets you switch it off. Nothing is deleted, and nothing leaves your machine.
 
-```
-Unused in the last 29 days: 60 skills, 3 MCP servers
-? Which ones do you want to turn off?
-> [ ] ab-testing        Plan, run, or read A/B tests
-  [ ] ad-creative       Write or judge ad creative
-  [ ] n8n               Connection to another app (MCP server)
-```
+![skillpurge listing unused skills, turning three off and restoring them](assets/demo.gif)
 
 ## Install
 

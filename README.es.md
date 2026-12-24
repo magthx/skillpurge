@@ -4,13 +4,7 @@
 
 **Apaga las skills, servidores MCP y plugins que tu Claude Code nunca usa.** Lee tu historial local, muestra lo que nunca se ha llamado y te deja apagarlo. No borra nada y nada sale de tu equipo.
 
-```
-Unused in the last 29 days: 60 skills, 3 MCP servers
-? Which ones do you want to turn off?
-> [ ] ab-testing        Plan, run, or read A/B tests
-  [ ] ad-creative       Write or judge ad creative
-  [ ] n8n               Connection to another app (MCP server)
-```
+![skillpurge muestra las skills sin usar, apaga tres y las restaura](assets/demo.gif)
 
 ## Instalación
 

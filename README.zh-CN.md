@@ -4,13 +4,7 @@
 
 **关闭 Claude Code 从未使用过的技能（skills）、MCP 服务器和插件。** 它读取本地历史记录，列出从未被调用的项目，并让你将其关闭。不会删除任何内容，数据也不会离开你的电脑。
 
-```
-Unused in the last 29 days: 60 skills, 3 MCP servers
-? Which ones do you want to turn off?
-> [ ] ab-testing        Plan, run, or read A/B tests
-  [ ] ad-creative       Write or judge ad creative
-  [ ] n8n               Connection to another app (MCP server)
-```
+![skillpurge 列出未使用的技能，关闭三个后再恢复](assets/demo.gif)
 
 ## 安装
 
