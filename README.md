@@ -8,7 +8,23 @@
 
 ## Install
 
-Download the archive for your system from the [latest release](https://github.com/magthx/skillpurge/releases/latest), extract it and run `skillpurge`. The binaries are not code-signed: Windows SmartScreen may warn, and on macOS you may need `xattr -d com.apple.quarantine skillpurge`.
+One line, then type `skillpurge` from any folder.
+
+Windows (PowerShell):
+
+```
+irm https://raw.githubusercontent.com/magthx/skillpurge/main/install.ps1 | iex
+```
+
+Linux and macOS:
+
+```
+curl -fsSL https://raw.githubusercontent.com/magthx/skillpurge/main/install.sh | sh
+```
+
+To uninstall, delete `skillpurge.exe` from `%LOCALAPPDATA%\Programs\skillpurge` (Windows) or `~/.local/bin/skillpurge` (Linux, macOS). Run `skillpurge off-list` and `on` first if you want your items back.
+
+Or download the archive for your system from the [latest release](https://github.com/magthx/skillpurge/releases/latest), extract it and run `skillpurge`. The binaries are not code-signed: Windows SmartScreen may warn, and on macOS you may need `xattr -d com.apple.quarantine skillpurge`.
 
 Or build it with [Rust](https://rustup.rs):
 

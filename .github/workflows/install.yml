@@ -1,0 +1,39 @@
+# Runs the install scripts on clean machines and checks the command works from a new shell.
+name: install
+on:
+  push:
+    paths: [install.ps1, install.sh, .github/workflows/install.yml]
+  release:
+    types: [published]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: Get-Content -Raw ./install.ps1 | Invoke-Expression
+      - shell: powershell
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+          Set-Location $env:TEMP
+          skillpurge --version
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, shell: bash }
+          - { os: macos-latest, shell: zsh }
+    runs-on: ${{ matrix.os }}
+    env:
+      # Not on PATH already, so the script has to add it.
+      SKILLPURGE_DIR: /tmp/skillpurge-bin
+    steps:
+      - uses: actions/checkout@v5
+      - run: SHELL="$(command -v ${{ matrix.shell }})" sh install.sh
+      - run: cd /tmp && ${{ matrix.shell }} -ic 'skillpurge --version'

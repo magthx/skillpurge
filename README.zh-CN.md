@@ -8,7 +8,23 @@
 
 ## 安装
 
-从[最新版本](https://github.com/magthx/skillpurge/releases/latest)下载适合你系统的压缩包，解压后运行 `skillpurge`。二进制文件未做代码签名：Windows SmartScreen 可能会提示，macOS 上可能需要执行 `xattr -d com.apple.quarantine skillpurge`。
+一行命令安装，之后在任意文件夹输入 `skillpurge` 即可。
+
+Windows（PowerShell）：
+
+```
+irm https://raw.githubusercontent.com/magthx/skillpurge/main/install.ps1 | iex
+```
+
+Linux 和 macOS：
+
+```
+curl -fsSL https://raw.githubusercontent.com/magthx/skillpurge/main/install.sh | sh
+```
+
+卸载：删除 `%LOCALAPPDATA%\Programs\skillpurge` 中的 `skillpurge.exe`（Windows）或 `~/.local/bin/skillpurge`（Linux、macOS）。如需恢复已关闭的项目，请先使用 `skillpurge off-list` 和 `on`。
+
+或者从[最新版本](https://github.com/magthx/skillpurge/releases/latest)下载适合你系统的压缩包，解压后运行 `skillpurge`。二进制文件未做代码签名：Windows SmartScreen 可能会提示，macOS 上可能需要执行 `xattr -d com.apple.quarantine skillpurge`。
 
 或使用 [Rust](https://rustup.rs) 编译安装：
 
