@@ -1,0 +1,20 @@
+[package]
+name = "skillpurge"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+readme = "README.md"
+keywords = ["claude-code", "skills", "mcp", "agents", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+description = "Turn off the skills, MCP servers and plugins your Claude Code never uses"
+repository = "https://github.com/magthx/skillpurge"
+
+[dependencies]
+crossterm = "0.29.0"
+inquire = "0.9.5"
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
